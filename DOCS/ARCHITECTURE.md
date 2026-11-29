@@ -196,7 +196,14 @@ docker compose down
 
 ### 5.4. Evidencias Visuales de Funcionamiento (Capturas)
 
-> **Nota para la entrega en PDF:** Ejecutar `docker compose up -d --build` con Docker Desktop iniciado y adjuntar aquí las capturas de:
-> 1. Salida de `docker compose ps` mostrando `fitcore_mysql_db` (healthy), `fitcore_backend_api` y `fitcore_frontend_web` en ejecución.
-> 2. Respuesta JSON real de `http://localhost:3000/api/health`.
-> 3. Vista del navegador en `http://localhost:5173` mostrando el estado `CONECTADO` y el mensaje `"Conexión MySQL 8.0 operativa"` sin errores de CORS en la consola de DevTools.
+1. **Contenedores Docker en ejecución (`docker compose ps`):**
+
+   ![Estado de los contenedores Docker](./images/docker-ps.png)
+
+2. **Endpoint de verificación en Backend (`GET http://localhost:3000/api/health`) consultando MySQL:**
+
+   ![Respuesta JSON del endpoint /api/health](./images/api-health.png)
+
+3. **Frontend React + Vite (`http://localhost:5173`) conectado extremo a extremo sin errores de CORS:**
+
+   ![Frontend PoC conectado](./images/frontend-poc.png)
