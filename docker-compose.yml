@@ -12,6 +12,7 @@ services:
       - "${DB_PORT:-3306}:3306"
     volumes:
       - mysql_data:/var/lib/mysql
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
     networks:
       - fitcore_network
     healthcheck:
@@ -31,8 +32,14 @@ services:
     environment:
       NODE_ENV: ${NODE_ENV:-development}
       PORT: 3000
+      DB_HOST: database
+      DB_PORT: 3306
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_NAME: ${DB_NAME}
       DATABASE_URL: mysql://${DB_USER}:${DB_PASSWORD}@database:3306/${DB_NAME}
       JWT_SECRET: ${JWT_SECRET}
+      CORS_ORIGIN: http://localhost:${FRONTEND_PORT:-5173}
     depends_on:
       database:
         condition: service_healthy
